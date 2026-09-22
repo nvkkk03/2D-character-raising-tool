@@ -9,12 +9,12 @@ export enum ZZZMainStatType {
   ATK_PERCENT = 'atk_percent',           // 攻击力百分比
   HP_PERCENT = 'hp_percent',             // 生命值百分比
   DEF_PERCENT = 'def_percent',           // 防御力百分比
-  
+
   // 4号位特有
   CRIT_RATE = 'crit_rate',               // 暴击率
   CRIT_DMG = 'crit_dmg',                 // 暴击伤害
   ANOMALY_MASTERY = 'anomaly_mastery',   // 异常精通
-  
+
   // 5号位特有
   PEN_RATIO = 'pen_ratio',               // 穿透率百分比
   PHYSICAL_DMG = 'physical_dmg',         // 物理伤害加成
@@ -22,7 +22,7 @@ export enum ZZZMainStatType {
   ICE_DMG = 'ice_dmg',                   // 冰属性伤害加成
   ELECTRIC_DMG = 'electric_dmg',         // 电属性伤害加成
   ETHER_DMG = 'ether_dmg',               // 以太属性伤害加成
-  
+
   // 6号位特有
   ANOMALY_PROFICIENCY = 'anomaly_proficiency', // 异常掌控
   IMPACT = 'impact',                     // 冲击力
@@ -140,14 +140,12 @@ export const ReversalSubStatNames: Record<ReversalSubStatType, string> = {
   [ReversalSubStatType.FUSION_INTENSITY]: '环合强度'
 };
 
-
-
 // ==================== 优先级组结构 ====================
 
 // 优先级组（支持同等优先级）
 export interface PriorityGroup<T> {
   priority: number;    // 组优先级（1, 2, 3...）
-  stats: T[];         // 组内词条（同等优先级）
+  stats: T[];          // 组内词条（同等优先级）
 }
 
 // ==================== 装备套装类型 ====================
@@ -160,24 +158,120 @@ export interface EquipmentSet {
   category?: string;  // 套装分类（如异环的"元素专属"/"通用"）
 }
 
+// ==================== 绝区零技能类型 ====================
+
+// 技能养成类型（对应技能图标：普通攻击/闪避/支援技/特殊技/连携技）
+export enum ZZZSkillType {
+  BASIC = 'basic',        // 普通攻击
+  DODGE = 'dodge',        // 闪避
+  SUPPORT = 'support',    // 支援技
+  SPECIAL = 'special',    // 特殊技
+  CHAIN = 'chain'         // 连携技
+}
+
+export const ZZZSkillNames: Record<ZZZSkillType, string> = {
+  [ZZZSkillType.BASIC]: '普通攻击',
+  [ZZZSkillType.DODGE]: '闪避',
+  [ZZZSkillType.SUPPORT]: '支援技',
+  [ZZZSkillType.SPECIAL]: '特殊技',
+  [ZZZSkillType.CHAIN]: '连携技'
+};
+
+// ==================== 绝区零毕业面板属性 ====================
+
+// 毕业面板可选属性（卡片翻转背面展示，数值为自由文本，如 3200 / 24.5%）
+export enum ZZZPanelStatType {
+  HP = 'hp',                            // 生命值
+  ATK = 'atk',                          // 攻击力
+  DEF = 'def',                          // 防御力
+  IMPACT = 'impact',                    // 冲击力
+  CRIT_RATE = 'critRate',               // 暴击率
+  CRIT_DMG = 'critDmg',                 // 暴击伤害
+  PEN_RATIO = 'penRatio',               // 穿透率
+  PEN_VALUE = 'penValue',               // 穿透值
+  ANOMALY_CONTROL = 'anomalyControl',   // 异常掌控
+  ANOMALY_MASTERY = 'anomalyMastery',   // 异常精通
+  ENERGY_REGEN = 'energyRegen',         // 能量自动回复
+  ENERGY_GAIN = 'energyGain',           // 能量获得效率
+  PIERCE = 'pierce'                     // 贯穿力
+}
+
+export const ZZZPanelStatNames: Record<ZZZPanelStatType, string> = {
+  [ZZZPanelStatType.HP]: '生命值',
+  [ZZZPanelStatType.ATK]: '攻击力',
+  [ZZZPanelStatType.DEF]: '防御力',
+  [ZZZPanelStatType.IMPACT]: '冲击力',
+  [ZZZPanelStatType.CRIT_RATE]: '暴击率',
+  [ZZZPanelStatType.CRIT_DMG]: '暴击伤害',
+  [ZZZPanelStatType.PEN_RATIO]: '穿透率',
+  [ZZZPanelStatType.PEN_VALUE]: '穿透值',
+  [ZZZPanelStatType.ANOMALY_CONTROL]: '异常掌控',
+  [ZZZPanelStatType.ANOMALY_MASTERY]: '异常精通',
+  [ZZZPanelStatType.ENERGY_REGEN]: '能量自动回复',
+  [ZZZPanelStatType.ENERGY_GAIN]: '能量获得效率',
+  [ZZZPanelStatType.PIERCE]: '贯穿力'
+};
+
 // ==================== 绝区零配置结构 ====================
 
 // 绝区零角色配置
 export interface ZZZBuildConfig {
   equipmentSets: string[];                              // 驱动盘套装ID列表（2-3个）
-  slot4MainStats: PriorityGroup<ZZZMainStatType>[];    // 4号位主词条优先级组
-  slot5MainStats: PriorityGroup<ZZZMainStatType>[];    // 5号位主词条优先级组
-  slot6MainStats: PriorityGroup<ZZZMainStatType>[];    // 6号位主词条优先级组
-  subStats: PriorityGroup<ZZZSubStatType>[];           // 副词条优先级组
+  slot4MainStats: PriorityGroup<ZZZMainStatType>[];     // 4号位主词条优先级组
+  slot5MainStats: PriorityGroup<ZZZMainStatType>[];     // 5号位主词条优先级组
+  slot6MainStats: PriorityGroup<ZZZMainStatType>[];     // 6号位主词条优先级组
+  subStats: PriorityGroup<ZZZSubStatType>[];            // 副词条优先级组
+  skillTargets?: Partial<Record<ZZZSkillType, number>>; // 技能养成等级目标（可选，1-16级）
+  panelStats?: Partial<Record<ZZZPanelStatType, string>>; // 毕业面板数值（可选，卡片背面展示）
 }
+
+// ==================== 异环技能类型 ====================
+
+// 异环技能养成类型（等级目标 1-10，可选）
+export enum ReversalSkillType {
+  BASIC = 'basic',        // 普通攻击
+  TRACK = 'track',        // 变轨技能
+  ULTIMATE = 'ultimate',  // 极轨终结
+  ASSIST = 'assist'       // 援护技
+}
+
+export const ReversalSkillNames: Record<ReversalSkillType, string> = {
+  [ReversalSkillType.BASIC]: '普通攻击',
+  [ReversalSkillType.TRACK]: '变轨技能',
+  [ReversalSkillType.ULTIMATE]: '极轨终结',
+  [ReversalSkillType.ASSIST]: '援护技'
+};
+
+// ==================== 异环毕业面板属性 ====================
+
+// 异环毕业面板可选属性（卡片翻转背面展示，数值为自由文本，如 22220 / 73.00%）
+export enum ReversalPanelStatType {
+  HP = 'hp',              // 生命值
+  ATK = 'atk',            // 攻击力
+  DEF = 'def',            // 防御力
+  CRIT_RATE = 'critRate', // 暴击率
+  CRIT_DMG = 'critDmg',   // 暴击伤害
+  ALL_DMG = 'allDmg'      // 通用伤害增强
+}
+
+export const ReversalPanelStatNames: Record<ReversalPanelStatType, string> = {
+  [ReversalPanelStatType.HP]: '生命值',
+  [ReversalPanelStatType.ATK]: '攻击力',
+  [ReversalPanelStatType.DEF]: '防御力',
+  [ReversalPanelStatType.CRIT_RATE]: '暴击率',
+  [ReversalPanelStatType.CRIT_DMG]: '暴击伤害',
+  [ReversalPanelStatType.ALL_DMG]: '通用伤害增强'
+};
 
 // ==================== 异环配置结构 ====================
 
 // 异环角色配置
 export interface ReversalBuildConfig {
-  cassette: string;                                      // 卡带ID（单选）
+  cassette: string;                                     // 卡带ID（单选）
   mainStats: PriorityGroup<ReversalMainStatType>[];     // 空幕主词条优先级组
   subStats: PriorityGroup<ReversalSubStatType>[];       // 空幕副词条优先级组
+  skillTargets?: Partial<Record<ReversalSkillType, number>>; // 技能养成等级目标（可选，1-10级）
+  panelStats?: Partial<Record<ReversalPanelStatType, string>>; // 毕业面板数值（可选，卡片背面展示）
 }
 
 // ==================== 统一角色配置接口 ====================
@@ -188,30 +282,16 @@ export interface CharacterBuild {
   gameType: GameType;
   characterName: string;
   config: ZZZBuildConfig | ReversalBuildConfig;  // 根据游戏类型使用不同配置
+  portrait?: string;                              // 皮肤立绘标识（如 '皮肤1'），缺省为原皮
   createdAt: number;
   updatedAt: number;
 }
 
-// ==================== 旧版兼容接口（数据迁移用）====================
+// ==================== 词条选项（选择器通用） ====================
 
-// 旧版角色配置（仅用于数据迁移，不再导出旧枚举）
-export interface LegacyCharacterBuild {
-  id: string;
-  gameType: GameType;
-  characterName: string;
-  setName: string;
-  equipmentSet?: EquipmentSet;
-  mainStats: string[];  // 旧的主词条类型（已废弃，仅用于迁移）
-  subStats: string[];   // 旧的副词条类型（已废弃，仅用于迁移）
-  createdAt: number;
-  updatedAt: number;
-}
-
-// ==================== 应用配置存储 ====================
-
-// 配置存储结构
-export interface AppConfig {
-  characters: CharacterBuild[];
+export interface StatOption {
+  type: string;
+  name: string;
 }
 
 // ==================== 绝区零部位词条池 ====================
@@ -259,9 +339,4 @@ export function isZZZBuild(build: CharacterBuild): build is CharacterBuild & { c
 // 判断是否为异环配置
 export function isReversalBuild(build: CharacterBuild): build is CharacterBuild & { config: ReversalBuildConfig } {
   return build.gameType === 'reversal';
-}
-
-// 判断是否为旧版配置
-export function isLegacyBuild(data: any): data is LegacyCharacterBuild {
-  return data && typeof data === 'object' && 'setName' in data && Array.isArray(data.mainStats);
 }

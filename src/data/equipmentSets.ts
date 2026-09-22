@@ -3,37 +3,43 @@ import type { EquipmentSet, GameType } from '@/types';
 // ==================== 绝区零驱动盘套装（24个）====================
 
 export const ZZZ_EQUIPMENT_SETS: EquipmentSet[] = [
-  // 重金属系列
-  { id: 'zzz_inferno_metal', name: '炎狱重金属', gameType: 'zzz' },
-  { id: 'zzz_polar_metal', name: '极地重金属', gameType: 'zzz' },
-  { id: 'zzz_thunder_metal', name: '雷暴重金属', gameType: 'zzz' },
-  { id: 'zzz_chaos_metal', name: '混沌重金属', gameType: 'zzz' },
-  { id: 'zzz_fang_metal', name: '獠牙重金属', gameType: 'zzz' },
-  
-  // 朋克/电音系列
-  { id: 'zzz_hormone_punk', name: '激素朋克', gameType: 'zzz' },
-  { id: 'zzz_woodpecker', name: '啄木鸟电音', gameType: 'zzz' },
-  { id: 'zzz_pufferfish', name: '河豚电音', gameType: 'zzz' },
-  { id: 'zzz_swing_jazz', name: '摇摆爵士', gameType: 'zzz' },
-  { id: 'zzz_freedom_blues', name: '自由蓝调', gameType: 'zzz' },
-  { id: 'zzz_soul_rock', name: '灵魂摇滚', gameType: 'zzz' },
-  { id: 'zzz_shatter_disco', name: '震星迪斯科', gameType: 'zzz' },
-  
-  // 歌曲系列
-  { id: 'zzz_branch_song', name: '折枝剑歌', gameType: 'zzz' },
-  { id: 'zzz_serene_song', name: '静听嘉音', gameType: 'zzz' },
-  { id: 'zzz_phaethon_song', name: '法厄同之歌', gameType: 'zzz' },
-  
-  // 其他系列
-  { id: 'zzz_shadow_companion', name: '如影相随', gameType: 'zzz' },
-  { id: 'zzz_dawn_blossom', name: '拂晓生花', gameType: 'zzz' },
-  { id: 'zzz_moonlight_ballad', name: '月光骑士颂', gameType: 'zzz' },
-  { id: 'zzz_ocean_ballad', name: '沧浪行歌', gameType: 'zzz' },
-  { id: 'zzz_aurora_aria', name: '流光咏叹', gameType: 'zzz' },
-  { id: 'zzz_howling_salon', name: '呼啸沙龙', gameType: 'zzz' },
-  { id: 'zzz_dawn_chronicle', name: '拂晓行纪', gameType: 'zzz' },
+  // 其他系列（新）
+  { id: 'zzz_thorn_rose', name: '荆棘玫瑰', gameType: 'zzz' },
   { id: 'zzz_prophecy_oath', name: '谶羽之誓', gameType: 'zzz' },
-  { id: 'zzz_thorn_rose', name: '荆棘玫瑰', gameType: 'zzz' }
+  { id: 'zzz_dawn_chronicle', name: '拂晓行纪', gameType: 'zzz' },
+  { id: 'zzz_howling_salon', name: '呼啸沙龙', gameType: 'zzz' },
+  { id: 'zzz_aurora_aria', name: '流光咏叹', gameType: 'zzz' },
+  { id: 'zzz_ocean_ballad', name: '沧浪行歌', gameType: 'zzz' },
+  { id: 'zzz_moonlight_ballad', name: '月光骑士颂', gameType: 'zzz' },
+  { id: 'zzz_dawn_blossom', name: '拂晓生花', gameType: 'zzz' },
+  { id: 'zzz_shadow_companion', name: '如影相随', gameType: 'zzz' },
+
+  // 歌曲系列
+  { id: 'zzz_phaethon_song', name: '法厄同之歌', gameType: 'zzz' },
+  { id: 'zzz_serene_song', name: '静听嘉音', gameType: 'zzz' },
+  { id: 'zzz_branch_song', name: '折枝剑歌', gameType: 'zzz' },
+
+  // 朋克/电音系列
+  { id: 'zzz_shatter_disco', name: '震星迪斯科', gameType: 'zzz' },
+  { id: 'zzz_soul_rock', name: '灵魂摇滚', gameType: 'zzz' },
+  { id: 'zzz_freedom_blues', name: '自由蓝调', gameType: 'zzz' },
+  { id: 'zzz_swing_jazz', name: '摇摆爵士', gameType: 'zzz' },
+  { id: 'zzz_pufferfish', name: '河豚电音', gameType: 'zzz' },
+  { id: 'zzz_woodpecker', name: '啄木鸟电音', gameType: 'zzz' },
+  { id: 'zzz_hormone_punk', name: '激素朋克', gameType: 'zzz' },
+
+  // 重金属系列（老）
+  { id: 'zzz_fang_metal', name: '獠牙重金属', gameType: 'zzz' },
+  { id: 'zzz_chaos_metal', name: '混沌重金属', gameType: 'zzz' },
+  { id: 'zzz_thunder_metal', name: '雷暴重金属', gameType: 'zzz' },
+  { id: 'zzz_polar_metal', name: '极地重金属', gameType: 'zzz' },
+  { id: 'zzz_inferno_metal', name: '炎狱重金属', gameType: 'zzz' },
+
+  // 其他系列（补充）
+  { id: 'zzz_mountain_king', name: '山大王', gameType: 'zzz' },
+  { id: 'zzz_immovable_self', name: '云岿如我', gameType: 'zzz' },
+  { id: 'zzz_snow_rabbit_wonderland', name: '雪兔梦游仙境', gameType: 'zzz' },
+  { id: 'zzz_prisoners_notes', name: '囚徒手记', gameType: 'zzz' }
 ];
 
 // ==================== 异环卡带套装（12个）====================
@@ -71,9 +77,11 @@ export const getEquipmentSets = (gameType: GameType): EquipmentSet[] => {
 };
 
 export const getEquipmentSetById = (id: string): EquipmentSet | undefined => {
-  return [...ZZZ_EQUIPMENT_SETS, ...REVERSAL_EQUIPMENT_SETS].find(set => set.id === id);
+  return [...ZZZ_EQUIPMENT_SETS, ...REVERSAL_EQUIPMENT_SETS].find((set) => set.id === id);
 };
 
 export const getEquipmentSetsByIds = (ids: string[]): EquipmentSet[] => {
-  return ids.map(id => getEquipmentSetById(id)).filter((set): set is EquipmentSet => set !== undefined);
+  return ids
+    .map((id) => getEquipmentSetById(id))
+    .filter((set): set is EquipmentSet => set !== undefined);
 };

@@ -12,6 +12,21 @@ dist
 dist-electron
 *.local
 
+# 微信开发者工具个人配置（每台电脑各自维护，不应共享）
+project.private.config.json
+
+# Taro SWC 编译缓存
+.swc
+
+# AI 工具本地数据（日志 / 锁文件 / 技能缓存）
+.pai
+
+# 游戏解包立绘图源（版权素材，体积大；CDN 分发由 assets-cdn 独立仓库管理）
+ZZZ立绘
+
+# 嵌套 git 仓库：素材 CDN（独立 commit / push）
+assets-cdn
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
