@@ -1,0 +1,74 @@
+// 拖拽排序列表样式
+// 注意：.row 的 height 与 .list 的 gap 需与 index.tsx 中 ROW_HEIGHT_RPX / ROW_GAP_RPX 严格一致
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 20rpx;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  transition: transform 0.2s ease;
+}
+
+// 被拖行：禁用过渡（跟手）、抬升阴影
+.rowDragging {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.45);
+  opacity: 0.92;
+}
+
+// 让位行：平滑过渡到新位置
+.rowShifting {
+  transition: transform 0.2s ease;
+}
+
+.index {
+  width: 56rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.name {
+  flex: 1;
+  margin-right: 16rpx;
+  overflow: hidden;
+  font-size: 28rpx;
+  color: #fff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 行右侧自定义操作区（如删除按钮）
+.actions {
+  display: flex;
+  align-items: center;
+  margin-right: 12rpx;
+}
+
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 32rpx;
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+}
+
+// 单卡片时手柄置灰不可拖
+.handleDisabled {
+  opacity: 0.3;
+}

@@ -1,0 +1,391 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 220rpx;
+  box-sizing: border-box;
+}
+
+.sectionCard {
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitleText {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.categoryTitle {
+  display: block;
+  margin-bottom: $spacing-sm;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// ============ 卡带单选列表 ============
+.cassetteGroup {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cassetteList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.cassetteItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background-color: $color-bg-input;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.cassetteItemSelected {
+  border-color: $color-primary;
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid $color-primary;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.radioChecked {
+  background-color: $color-primary;
+}
+
+.radioDot {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: $color-text-white;
+  border-radius: $radius-round;
+}
+
+.cassetteName {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.cassetteElement {
+  flex-shrink: 0;
+  margin-left: $spacing-sm;
+  padding: 2rpx 12rpx;
+  font-size: $font-size-xs;
+  line-height: 1.4;
+  color: $color-text-white;
+  background-color: $color-primary;
+  border-radius: $radius-round;
+}
+
+// ============ 词条选择器区块 ============
+.slotBlock {
+  margin-bottom: $spacing-xl;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.selectorLabel {
+  display: block;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+// ============ 底部操作栏 ============
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  background-color: rgba(18, 20, 23, 0.94);
+  border-top: 1rpx solid $color-divider;
+}
+
+.btnGhost {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  background-color: $color-bg-hover;
+  border: 1rpx solid $color-border;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.btnPrimary {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  background: $gradient-reversal;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  white-space: nowrap;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.99);
+  }
+}
+
+.btnDisabled {
+  opacity: 0.45;
+}
+
+// ============ 徽标与提示 ============
+.countBadge {
+  padding: 4rpx 16rpx;
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-primary;
+}
+
+.hint {
+  display: block;
+  margin-bottom: $spacing-sm;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// 区块标题右侧操作区（通用配置按钮 + 可选徽章）
+.titleActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.presetBtn {
+  padding: 6rpx 20rpx;
+  background-color: rgba(74, 158, 255, 0.12);
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-primary;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+// ============ 毕业面板 ============
+.panelChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.panelChip {
+  padding: 10rpx 22rpx;
+  background-color: $color-bg-hover;
+  border: 2rpx solid transparent;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.panelChipSelected {
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-color: $color-primary;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.panelRows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+}
+
+.panelRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.panelRowName {
+  width: 190rpx;
+  flex-shrink: 0;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.panelRowInput {
+  flex: 1;
+  height: 68rpx;
+  padding: 0 $spacing-md;
+  background-color: $color-bg-input;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  box-sizing: border-box;
+}
+
+.panelPlaceholder {
+  color: $color-text-disabled;
+  font-size: $font-size-sm;
+}
+
+.panelRowRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+  background-color: rgba(255, 82, 82, 0.12);
+  border-radius: $radius-round;
+  color: #ff5252;
+  font-size: $font-size-lg;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+// ============ 技能养成目标 ============
+.skillRows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.skillRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.skillTag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 156rpx;
+  padding: 12rpx 20rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+// 各技能配色
+.skillTagBasic {
+  background: linear-gradient(135deg, #9aa0a8, #666b73);
+}
+
+.skillTagTrack {
+  background: linear-gradient(135deg, #4ac7ff, #2f7bf0);
+}
+
+.skillTagUltimate {
+  background: linear-gradient(135deg, #e86bf0, #8f4bf0);
+}
+
+.skillTagAssist {
+  background: linear-gradient(135deg, #4ae08a, #1fa96a);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.stepBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  background-color: $color-bg-hover;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-lg;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.stepBtnDisabled {
+  opacity: 0.35;
+}
+
+.stepInput {
+  width: 96rpx;
+  height: 64rpx;
+  text-align: center;
+  background-color: $color-bg-input;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  box-sizing: border-box;
+}
+
+.stepPlaceholder {
+  color: $color-text-disabled;
+}

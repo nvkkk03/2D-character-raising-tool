@@ -1,0 +1,333 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 64rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.cardTitle {
+  display: block;
+  margin-bottom: $spacing-lg;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+// ============ 主题配色 ============
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+}
+
+.themeItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-sm;
+  background-color: $color-bg-input;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+}
+
+.themeItemActive {
+  border-color: var(--theme-primary, #4a9eff);
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+}
+
+.themePreview {
+  width: 100%;
+  height: 64rpx;
+  border-radius: $radius-sm;
+}
+
+.themeName {
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-text-primary;
+}
+
+.themeCheck {
+  position: absolute;
+  top: $spacing-xs;
+  right: $spacing-xs;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  background-color: var(--theme-primary, #4a9eff);
+  color: $color-text-white;
+  border-radius: $radius-round;
+  font-size: 20rpx;
+}
+
+.settingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.settingLabel {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.settingValue {
+  font-size: $font-size-lg;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.settingDesc {
+  display: block;
+  margin-top: $spacing-md;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: $line-height-loose;
+}
+
+// ============ 预览卡片 ============
+.previewSection {
+  margin-top: $spacing-xl;
+  padding-top: $spacing-lg;
+  border-top: 1rpx solid $color-divider;
+}
+
+.previewTitle {
+  display: block;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.previewCard {
+  position: relative;
+  height: 280rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1rpx solid $color-border;
+}
+
+.previewHero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $gradient-zzz;
+}
+
+.previewOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.previewContent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: $spacing-lg;
+}
+
+.previewName {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.previewDesc {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+// ============ 天气效果 ============
+.weatherOptions {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.weatherOption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 20rpx 0;
+  background-color: $color-bg-hover;
+  border: 2rpx solid transparent;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.weatherOptionActive {
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-color: $color-primary;
+}
+
+.weatherOptionLabel {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.weatherOptionActive .weatherOptionLabel {
+  color: $color-primary;
+}
+
+.weatherOptionDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// ============ 卡片排序 ============
+.sortTabs {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.sortTab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  background-color: $color-bg-hover;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.sortTabActive {
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-color: $color-primary;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.sortHint {
+  display: block;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.sortEmpty {
+  display: block;
+  padding: $spacing-lg 0;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+// ============ 数据说明 ============
+.dataDesc {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+}
+
+.dataCount {
+  display: block;
+  margin-top: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $color-primary;
+}
+
+// ============ 配置备份 ============
+.backupBtns {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.backupBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  background-color: $color-bg-hover;
+  border: 1rpx solid $color-border;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.99);
+  }
+}
+
+.backupBtnImport {
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-color: $color-primary;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+// ============ 恢复默认按钮 ============
+.resetBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $button-height-lg;
+  margin-top: $spacing-xl;
+  border-radius: $radius-button;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-border;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.99);
+  }
+}

@@ -1,0 +1,76 @@
+@use '@/styles/compat.scss';
+@use '@/styles/variables.scss' as *;
+
+// 全局样式
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
+    sans-serif;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-bg-page;
+}
+
+// ============================================
+// 全局主题配色（页面根节点挂载 theme-xxx 类生效）
+// 与 src/data/themes.ts 中的主题预设保持一致
+// ============================================
+.theme-starlight {
+  --theme-primary: #4a9eff;
+  --theme-primary-light: #6fbaff;
+  --theme-primary-dark: #2f7fe0;
+  --theme-primary-faint: rgba(74, 158, 255, 0.16);
+  --theme-primary-soft: rgba(74, 158, 255, 0.35);
+  --theme-primary-border: rgba(74, 158, 255, 0.5);
+  --theme-gradient: linear-gradient(135deg, #2a4a8a 0%, #4a9eff 62%, #6fbaff 100%);
+}
+
+.theme-violet {
+  --theme-primary: #b57bff;
+  --theme-primary-light: #d09bff;
+  --theme-primary-dark: #8f4fe0;
+  --theme-primary-faint: rgba(181, 123, 255, 0.16);
+  --theme-primary-soft: rgba(181, 123, 255, 0.35);
+  --theme-primary-border: rgba(181, 123, 255, 0.5);
+  --theme-gradient: linear-gradient(135deg, #4a2a7a 0%, #b57bff 62%, #ff6b9d 100%);
+}
+
+.theme-sunset {
+  --theme-primary: #ff9f43;
+  --theme-primary-light: #ffc078;
+  --theme-primary-dark: #e67e22;
+  --theme-primary-faint: rgba(255, 159, 67, 0.16);
+  --theme-primary-soft: rgba(255, 159, 67, 0.35);
+  --theme-primary-border: rgba(255, 159, 67, 0.5);
+  --theme-gradient: linear-gradient(135deg, #7a3a2a 0%, #ff9f43 62%, #ffd56b 100%);
+}
+
+.theme-aurora {
+  --theme-primary: #2ee6a8;
+  --theme-primary-light: #6ff5c6;
+  --theme-primary-dark: #1fbf88;
+  --theme-primary-faint: rgba(46, 230, 168, 0.14);
+  --theme-primary-soft: rgba(46, 230, 168, 0.32);
+  --theme-primary-border: rgba(46, 230, 168, 0.5);
+  --theme-gradient: linear-gradient(135deg, #14524a 0%, #2ee6a8 62%, #a0ffd0 100%);
+}
+
+.theme-sakura {
+  --theme-primary: #ff7eb3;
+  --theme-primary-light: #ffa8ca;
+  --theme-primary-dark: #e85a96;
+  --theme-primary-faint: rgba(255, 126, 179, 0.16);
+  --theme-primary-soft: rgba(255, 126, 179, 0.35);
+  --theme-primary-border: rgba(255, 126, 179, 0.5);
+  --theme-gradient: linear-gradient(135deg, #6b2a4a 0%, #ff7eb3 62%, #ffc2dd 100%);
+}
+
+.theme-gold {
+  --theme-primary: #e8c268;
+  --theme-primary-light: #f5d98b;
+  --theme-primary-dark: #c9a13f;
+  --theme-primary-faint: rgba(232, 194, 104, 0.16);
+  --theme-primary-soft: rgba(232, 194, 104, 0.35);
+  --theme-primary-border: rgba(232, 194, 104, 0.5);
+  --theme-gradient: linear-gradient(135deg, #5c4a1e 0%, #e8c268 62%, #ffe9a8 100%);
+}

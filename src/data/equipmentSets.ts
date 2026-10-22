@@ -46,22 +46,22 @@ export const ZZZ_EQUIPMENT_SETS: EquipmentSet[] = [
 
 // 元素专属卡带（6种）
 export const REVERSAL_ELEMENT_CASSETTES: EquipmentSet[] = [
-  { id: 'rev_lost_radiance', name: '失落光芒 (Lost Radiance)', gameType: 'reversal', category: 'element' },
-  { id: 'rev_crimson_twin', name: '真红：双生蝶 (Crimson: Twin Butterflies)', gameType: 'reversal', category: 'element' },
-  { id: 'rev_fireflies_forest', name: '森林萤火之心 (Fireflies and the Forest)', gameType: 'reversal', category: 'element' },
-  { id: 'rev_diabolos', name: '迪亚波罗斯 (Diabolos)', gameType: 'reversal', category: 'element' },
-  { id: 'rev_skyrending_fang', name: '裂空之牙 (Skyrending Fang)', gameType: 'reversal', category: 'element' },
-  { id: 'rev_devil_blood', name: '恶魔之血：诅咒 (Devil\'s Blood: Curse)', gameType: 'reversal', category: 'element' }
+  { id: 'rev_diabolos', name: '迪亚波罗斯', gameType: 'reversal', category: 'element', element: '暗' },
+  { id: 'rev_lost_radiance', name: '失落光芒', gameType: 'reversal', category: 'element', element: '光' },
+  { id: 'rev_crimson_twin', name: '真红双生蝶', gameType: 'reversal', category: 'element', element: '咒' },
+  { id: 'rev_fireflies_forest', name: '森林萤火之心', gameType: 'reversal', category: 'element', element: '灵' },
+  { id: 'rev_devil_blood', name: '恶魔之血-诅咒', gameType: 'reversal', category: 'element', element: '魂' },
+  { id: 'rev_street_boxer', name: '街头拳王', gameType: 'reversal', category: 'element', element: '相' }
 ];
 
 // 通用卡带（6种）
 export const REVERSAL_UNIVERSAL_CASSETTES: EquipmentSet[] = [
-  { id: 'rev_kingdom_guard', name: '守卫王国 (Kingdom\'s Guard)', gameType: 'reversal', category: 'universal' },
-  { id: 'rev_quiet_manor', name: '静谧山庄 (Quiet Manor)', gameType: 'reversal', category: 'universal' },
-  { id: 'rev_speedy_hedgehog', name: '音速蓝刺猬 (Speedy Hedgehog)', gameType: 'reversal', category: 'universal' },
-  { id: 'rev_street_boxer', name: '街头拳王 (Street Boxer)', gameType: 'reversal', category: 'universal' },
-  { id: 'rev_tiny_big', name: '小小大冒险 (Tiny Big Adventure)', gameType: 'reversal', category: 'universal' },
-  { id: 'rev_shadow_creed', name: '影之信条 (Shadow Creed)', gameType: 'reversal', category: 'universal' }
+  { id: 'rev_shadow_creed', name: '影之信条', gameType: 'reversal', category: 'universal' },
+  { id: 'rev_speedy_hedgehog', name: '音速蓝刺猬', gameType: 'reversal', category: 'universal' },
+  { id: 'rev_kingdom_guard', name: '守卫王国', gameType: 'reversal', category: 'universal' },
+  { id: 'rev_quiet_manor', name: '静谧山庄', gameType: 'reversal', category: 'universal' },
+  { id: 'rev_tia_tavern', name: '缇娅的夜间酒馆', gameType: 'reversal', category: 'universal' },
+  { id: 'rev_tiny_big', name: '小小大冒险', gameType: 'reversal', category: 'universal' }
 ];
 
 // 异环所有卡带

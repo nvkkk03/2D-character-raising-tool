@@ -1,0 +1,93 @@
+@use '@/styles/variables.scss' as *;
+
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.inputRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 88rpx 0 $spacing-md;
+  background-color: $color-bg-input;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  box-sizing: border-box;
+  transition: border-color $transition-fast;
+}
+
+.placeholder {
+  color: $color-text-disabled;
+  font-size: $font-size-md;
+}
+
+// 下拉箭头（点击可切换下拉）
+.arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  color: $color-text-secondary;
+  transition: transform $transition-fast;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.arrowIcon {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.suggestions {
+  position: absolute;
+  top: 96rpx;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-md;
+  box-shadow: $shadow-popup;
+  overflow: hidden;
+}
+
+// 可滚动区域：最多约 7 项可见，超出滚动
+.suggestionScroll {
+  max-height: 560rpx;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  border-bottom: 1rpx solid $color-divider;
+  @include text-ellipsis;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    background-color: $color-bg-hover;
+  }
+}

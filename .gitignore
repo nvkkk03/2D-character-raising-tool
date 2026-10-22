@@ -1,4 +1,18 @@
-# Logs
+# ===== 依赖 =====
+node_modules
+.pnp
+.pnp.js
+
+# ===== 构建产物 =====
+dist
+dist-*
+.temp
+.rn_temp
+.swc
+*.tsbuildinfo
+.eslintcache
+
+# ===== 日志 =====
 logs
 *.log
 npm-debug.log*
@@ -7,38 +21,35 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-electron
+# ===== 环境变量 =====
+.env
+.env.local
+.env.*.local
 *.local
 
-# 微信开发者工具个人配置（每台电脑各自维护，不应共享）
-project.private.config.json
-
-# Taro SWC 编译缓存
-.swc
-
-# AI 工具本地数据（日志 / 锁文件 / 技能缓存）
-.pai
-
-# 游戏解包立绘图源（版权素材，体积大；CDN 分发由 assets-cdn 独立仓库管理）
-ZZZ立绘
-
-# 嵌套 git 仓库：素材 CDN（独立 commit / push）
-assets-cdn
-
-# Editor directories and files
+# ===== 编辑器 / 系统 =====
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Environment
-.env
-.env.local
-.env.*.local
+# ===== 小程序开发者工具个人配置（每台电脑各自维护，不应共享）=====
+project.private.config.json
+
+# ===== AI 工具本地数据（对话记忆 / 日志 / 锁文件 / 技能缓存）=====
+.workbuddy
+.pai
+.claude
+.cursor
+
+# ===== 版权素材与外部仓库（体积大 / 独立版本管理）=====
+# 游戏解包立绘图源，CDN 分发由 assets-cdn 独立仓库管理
+ZZZ立绘
+# 嵌套 git 仓库：素材 CDN（独立 commit / push）
+assets-cdn

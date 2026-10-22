@@ -1,0 +1,116 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding 48rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  display: block;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 4rpx;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 72rpx;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-button;
+  background: $gradient-reversal;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  white-space: nowrap;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.addBtnIcon {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+}
+
+// header 右侧操作区（批量折叠 + 添加按钮）
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+// 全部展开/折叠按钮
+.bulkToggleBtn {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-button;
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.1);
+  font-size: $font-size-md;
+  color: $color-text-white;
+  white-space: nowrap;
+  transition: all $transition-fast;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 0;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: $spacing-lg;
+  border: 2rpx dashed $color-border;
+  border-radius: $radius-round;
+  font-size: 56rpx;
+  color: $color-text-disabled;
+  line-height: 1;
+}
+
+.emptyText {
+  margin-bottom: $spacing-sm;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+}
+
+.emptyHint {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

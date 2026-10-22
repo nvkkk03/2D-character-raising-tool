@@ -1,0 +1,81 @@
+// 全屏天气氛围层：不拦截触摸，纯 CSS 动画（GPU 合成友好）
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rainDrop {
+  position: absolute;
+  top: 0;
+  border-radius: 2rpx;
+  background: linear-gradient(to bottom, rgba(150, 185, 255, 0), rgba(178, 205, 255, 0.9));
+  animation-name: rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowFlake {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(222, 234, 255, 0.35));
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+// 雨丝：高速直落
+@keyframes rain-fall {
+  from {
+    transform: translate3d(0, -14vh, 0);
+  }
+  to {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+// 雪花：慢落 + 左右摇摆
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+  }
+  25% {
+    transform: translate3d(16rpx, 24vh, 0);
+  }
+  50% {
+    transform: translate3d(-8rpx, 50vh, 0);
+  }
+  75% {
+    transform: translate3d(14rpx, 76vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+// 环境氛围光
+.rainGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(26, 42, 76, 0.1) 0%, rgba(26, 42, 76, 0) 30%, rgba(26, 42, 76, 0.18) 100%);
+}
+
+.snowGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(198, 216, 250, 0.08) 0%, rgba(198, 216, 250, 0) 30%, rgba(198, 216, 250, 0.14) 100%);
+}

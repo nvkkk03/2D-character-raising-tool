@@ -10,18 +10,19 @@
 - **驱动盘套装**（可选）：最多 3 个多选，编号标记选择顺序
 - **技能养成目标**（可选）：普通攻击 / 闪避 / 支援技 / 特殊技 / 连携技，1-16 级步进输入
 - **词条优先级**（可选）：4 / 5 / 6 号位主词条 + 副词条，支持同等优先级分组
-- **毕业面板**（可选）：13 项属性（生命值、攻击力、暴击率、异常精通等）点选填值
+- **毕业面板**（可选）：11 项属性（双暴/攻击/生命/防御/穿透/异常/能量等），暴击率、暴击伤害排最前；新角色/新属性请同步维护 `ZZZPanelStatType`
 
 ### 异环
-- **角色名称**：下拉选择 + 输入联想（14 名角色）
+- **角色名称**：下拉选择 + 输入联想（16 名角色）
 - **技能养成目标**（可选）：普通攻击 / 变轨技能 / 极轨终结 / 援护技，1-10 级步进输入
 - **卡带选择**（可选）：元素专属 / 通用卡带 12 选 1，可随时取消重选
-- **词条优先级**（可选）：空幕主词条 + 副词条
-- **毕业面板**（可选）：生命值、攻击力、防御力、暴击率、暴击伤害、通用伤害增强
+- **词条优先级**（可选）：空幕主词条 + 副词条，副词条支持一键「通用配置」（暴击率 > 暴击伤害 > 通用伤害增强 > 大攻击 > 小攻击 > 环合强度）
+- **毕业面板**（可选）：属性池 = 副词条全量 11 项，按通用配置顺序排列（暴击率/暴击伤害/通用伤害增强/大攻击/小攻击/环合强度在前）
 
 ### 通用
 - **角色卡片**：立绘铺满整卡作背景（长图完整展示、宽图高度优先左右裁切）；点击卡片 3D 翻转查看毕业面板；正面信息栏透明度可调
-- **卡片排序**：设置页内按游戏分别调整卡片展示顺序（上移 / 下移）
+- **卡片排序**：设置页内按游戏分别调整卡片展示顺序
+- **置顶约定**：新建卡片自动置顶展示；`src/data/characters.ts` 新增角色名请**插到数组最前面**（角色选择框随之置顶）
 - **本地存储**：数据通过 Zustand 持久化到小程序 Storage，不上传服务器
 
 ## 技术栈
@@ -50,7 +51,17 @@ npm run dev:weapp
 npm run build:weapp
 ```
 
-> 注意：Taro 增量构建可能残留已被移除页面的旧文件。若遇到莫名编译错误，退出开发者工具后删除 `dist/` 目录并重新执行 `npm run dev:weapp`。
+> ⚠️ **重要：Taro 增量编译不可靠**。如果修改了 `src/` 代码（尤其是新增角色、更新映射表）但小程序里看不到变化、或报莫名编译错误，是增量构建失效了。标准修复流程：
+>
+> ```powershell
+> # 1. 在 dev:weapp 终端按 Ctrl+C 停止监听
+> # 2. 删除编译产物
+> Remove-Item -Recurse -Force dist
+> # 3. 重新启动构建
+> npm run dev:weapp
+> ```
+>
+> 等编译到 100% 后，在微信开发者工具里点「编译」刷新。**日常开发请保持 dev:weapp 终端常驻运行。**
 
 ## 目录结构
 
@@ -104,14 +115,27 @@ node scripts/check-skins.js
 node scripts/generate-tabbar-png.js
 ```
 
-新增 / 更新立绘的流程：
+新增 / 更新立绘的完整流程：
 
 1. 将 `{角色名}.png` 放入 `ZZZ立绘/原皮/`（皮肤命名 `{角色名}-皮肤{n}.png` 放入 `ZZZ立绘/皮肤/`）
 2. 运行 `node scripts/sync-portraits-to-cdn.js` 重新生成映射表
 3. 在 `assets-cdn/` 仓库内 `git add -A && git commit && git push`
-4. 重新编译小程序即可生效
+4. 修改 `src/data/characters.ts` 名单（新增角色加进去）
+5. **全量重建小程序**：停止 dev:weapp → 删除 `dist/` → 重新 `npm run dev:weapp`（增量编译可能不生效，见上方警告）
+6. 微信开发者工具点「编译」刷新后生效
 
-异环立绘位于 `assets-cdn/reversal/characters/`（文件名 = 角色名），更新后需同步维护 `src/data/characters.ts` 名单并重新生成映射表。
+异环立绘位于 `assets-cdn/reversal/characters/`（文件名 = 角色名，png/jpg 均可），更新流程：
+
+0. **自动检测/抓取新增角色**（图源 `https://wiki.mysqil.com/characters`）：
+   - `npm run sync:reversal`：只比对报告（新增 / 名单缺 / 名单多），不落盘
+   - `npm run sync:reversal:apply`：下载立绘 `.webp` → 转 `.png`，并自动更新 manifest、`REVERSAL_CHARACTERS` 名单、映射表
+   - `node scripts/sync-reversal-characters.js --apply --force 小吱`：强制重抓指定角色（覆盖本地）
+   - 过滤清单 `EXCLUDED_CHARACTERS`（当前：塔吉多）内的角色不参与同步，wiki 收录也不下载
+1. 图片放入该目录（文件名 = 角色名）
+2. 同步维护 `src/data/characters.ts` 的 `REVERSAL_CHARACTERS` 名单
+3. 重建 manifest 与映射表：临时脚本扫描文件夹更新 `assets-cdn/manifest.json` 的 `reversalCharacters` 并调用 `scripts/lib-cdn-mapping.js` 的 `generateMapping`（或跑 `node scripts/fetch-wiki-assets.js --map-only` 前先手动核对 manifest）
+4. 在 `assets-cdn/` 仓库内 `git add -A && git commit && git push`（若被 `127.0.0.1:7890` 代理残留拦截：`git -c http.proxy= -c https.proxy= push`）
+5. **全量重建小程序**（同上第 5 步）
 
 ## 数据说明
 
@@ -120,4 +144,5 @@ node scripts/generate-tabbar-png.js
 - 卡片顺序按游戏独立维护；删除角色不影响其他卡片
 - 立绘加载失败时自动降级为游戏主题渐变封面
 - **图片本地持久缓存**：CDN 图片首次访问后由 `src/utils/imageCache.ts` 下载落地到用户文件目录（key：`gacha-tool-image-cache-v1`），此后直接读本地文件秒开；素材更新时 `?v=CDN_VERSION` 变化，启动时自动清理旧版本缓存
-- 注意：`downloadFile` 需要在微信公众平台配置 `cdn.jsdelivr.net` 为合法下载域名（开发工具关闭域名校验时不受限）
+- **CDN 多镜像容错**：主域 `cdn.jsdelivr.net` 加载失败时自动切换 `fastly.jsdelivr.net` → `gcore.jsdelivr.net` 重试，会话内记住可用线路（展示与后台落地下载均生效）
+- 注意：小程序无法控制宿主代理 —— **开发者工具**请在「设置 → 代理设置」中配置正确（代理软件关闭后残留的 `127.0.0.1:7890` 会导致全部请求失败）；**真机正式版**需在微信公众平台配置 `cdn.jsdelivr.net` 为合法下载域名

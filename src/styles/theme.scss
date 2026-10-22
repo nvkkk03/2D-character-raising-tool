@@ -1,0 +1,42 @@
+// ============================================
+// 主题配色变量 —— 二游养成工具（深色电竞风）
+// ============================================
+
+// 品牌主题色（运行时跟随设置页主题切换：
+// 页面根节点注入 --theme-* CSS 变量，缺省回退「星蓝」）
+$color-primary: var(--theme-primary, #4a9eff);
+$color-primary-light: var(--theme-primary-light, #6fbaff);
+$color-primary-dark: var(--theme-primary-dark, #2f7fe0);
+
+// 异环专属辅助色
+$color-reversal: #b57bff;
+$color-reversal-light: #ff6b9d;
+$color-reversal-dark: #7a3fd6;
+
+// 功能色
+$color-success: #00b42a;
+$color-warning: #ff7d00;
+$color-error: #f53f3f;
+$color-info: var(--theme-primary, #4a9eff);
+
+// 背景色（深色体系）
+$color-bg-page: #121417;
+$color-bg-card: #1e2126;
+$color-bg-input: #17191d;
+$color-bg-hover: #262a31;
+$color-bg-tag: #2a3a4d;
+
+// 文本色
+$color-text-primary: #e8eaed;
+$color-text-secondary: #9aa0a6;
+$color-text-tertiary: #6b7075;
+$color-text-disabled: #4e5359;
+$color-text-white: #ffffff;
+
+// 边框色
+$color-border: #2e3238;
+$color-divider: #23262b;
+
+// 渐变（主按钮渐变，跟随主题切换；两游戏按钮统一风格）
+$gradient-zzz: var(--theme-gradient, linear-gradient(135deg, #2a4a8a 0%, #4a9eff 62%, #6fbaff 100%));
+$gradient-reversal: var(--theme-gradient, linear-gradient(135deg, #4a2a7a 0%, #b57bff 62%, #ff6b9d 100%));

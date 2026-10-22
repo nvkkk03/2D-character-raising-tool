@@ -1,0 +1,457 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  width: 100%;
+  perspective: 1800rpx; // 3D 视角，让翻转更有纵深感
+}
+
+// 翻转容器：正反两面叠加，点击卡片时绕 Y 轴旋转
+.cardInner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.cardFlipped {
+  transform: rotateY(180deg);
+}
+
+// 正面：立绘+养成方案（图/遮罩/内容三层叠加在同一网格单元，高度自动取较大者）
+.cardFront {
+  position: relative;
+  display: grid;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+// 背面：毕业面板数值（镜像翻转后朝向用户）
+.cardBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(165deg, #2b303a 0%, #191c22 100%);
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  padding: $spacing-lg;
+  box-sizing: border-box;
+}
+
+// 背面头部
+.backHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.backTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  flex-shrink: 0;
+  letter-spacing: 2rpx;
+}
+
+.backName {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+// 背面数值列表（常规只填 4 项左右，行距舒展突出数值；超出正面高度时可滚动）
+.backList {
+  flex: 1;
+  margin-top: $spacing-sm;
+  overflow-y: auto;
+}
+
+.backRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.backRowName {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.backRowValue {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  letter-spacing: 1rpx;
+}
+
+// 背面空状态
+.backEmpty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.backEmptyText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.backEmptyHint {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// 背面底部提示
+.backFooter {
+  display: flex;
+  justify-content: center;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.backFooterText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// ============ 整卡背景立绘 ============
+// 长图 widthFix：按卡片宽度等比缩放，撑开卡片高度（长图完整展示不裁切）
+.bgImage {
+  grid-area: 1 / 1;
+  align-self: start; // 内容更高时图片不被拉伸，多余区域由卡片底色+遮罩补齐
+  display: block;
+  width: 100%;
+  z-index: 0;
+}
+
+// 宽图 aspectFill：高度优先铺满整卡（卡片高度由内容层决定），超出部分左右居中裁切
+.bgImageWide {
+  align-self: stretch;
+  height: 100%;
+}
+
+// 信息遮罩：透明度设置控制浓度
+.cardMask {
+  grid-area: 1 / 1;
+  z-index: 1;
+  transition: background $transition-base;
+}
+
+// 信息层：铺满网格单元，内容靠底对齐
+.content {
+  grid-area: 1 / 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+// ============ 技能养成目标 ============
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs $spacing-sm;
+}
+
+.skillBadge {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 8rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid $color-divider;
+  border-radius: $radius-round;
+}
+
+.skillDot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+}
+
+// 各技能圆点配色（对应游戏内技能图标色系）
+.skillDotBasic {
+  background: linear-gradient(135deg, #9aa0a8, #666b73);
+}
+
+.skillDotDodge {
+  background: linear-gradient(135deg, #d7dbe0, #a9aeb6);
+}
+
+.skillDotSupport {
+  background: linear-gradient(135deg, #ffd257, #f5a623);
+}
+
+.skillDotSpecial {
+  background: linear-gradient(135deg, #e86bf0, #8f4bf0);
+}
+
+.skillDotChain {
+  background: linear-gradient(135deg, #ffb340, #f07b1d);
+}
+
+// 异环技能圆点配色
+.skillDotTrack {
+  background: linear-gradient(135deg, #4ac7ff, #2f7bf0);
+}
+
+.skillDotUltimate {
+  background: linear-gradient(135deg, #e86bf0, #8f4bf0);
+}
+
+.skillDotAssist {
+  background: linear-gradient(135deg, #4ae08a, #1fa96a);
+}
+
+.skillBadgeName {
+  font-size: $font-size-xs;
+  color: $color-text-primary;
+}
+
+.skillLevel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+// ============ 头部 ============
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  @include text-ellipsis;
+}
+
+.gameTag {
+  flex-shrink: 0;
+  padding: 2rpx 14rpx;
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: var(--theme-primary, #4a9eff);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-xs;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52rpx;
+  padding: 0 22rpx;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-text-white;
+  white-space: nowrap;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.8;
+    transform: scale(0.96);
+  }
+}
+
+.actionBtnDanger {
+  background-color: rgba(245, 63, 63, 0.35);
+  border-color: rgba(245, 63, 63, 0.45);
+}
+
+// 展开/收起按钮（跟随主题高亮，与编辑/删除区分）
+.actionBtnToggle {
+  background-color: var(--theme-primary-soft, rgba(74, 158, 255, 0.35));
+  border-color: var(--theme-primary-border, rgba(74, 158, 255, 0.5));
+}
+
+// 折叠态：仅标题栏，内容靠顶部展示
+.contentCollapsed {
+  justify-content: flex-start;
+  min-height: 128rpx;
+}
+
+// ============ 内容区 ============
+.body {
+  padding: $spacing-lg;
+}
+
+.section {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sectionLabel {
+  display: block;
+  margin-bottom: $spacing-sm;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// 套装
+.setList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.setBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 8rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-round;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.setIcon {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: $radius-xs;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.setOrder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28rpx;
+  height: 28rpx;
+  background-color: $color-primary;
+  color: $color-text-white;
+  border-radius: $radius-round;
+  font-size: 18rpx;
+  font-weight: $font-weight-semibold;
+  flex-shrink: 0;
+}
+
+.setBadgeName {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+// 词条优先级分组
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.groupRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 12rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid var(--theme-primary-border, rgba(74, 158, 255, 0.5));
+  border-radius: $radius-sm;
+}
+
+.groupRowSub {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: transparent;
+}
+
+.groupBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  background-color: $color-primary;
+  color: $color-text-white;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.groupBadgeSub {
+  background-color: $color-text-tertiary;
+}
+
+.groupLabel {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+}
+
+// ============ 时间信息 ============
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  padding: $spacing-md $spacing-lg;
+  border-top: 1rpx solid $color-divider;
+}
+
+.time {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// 翻面提示
+.flipHint {
+  margin-top: 6rpx;
+  align-self: flex-end;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}

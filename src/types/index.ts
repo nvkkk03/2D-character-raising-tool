@@ -62,19 +62,19 @@ export enum ReversalMainStatType {
   FUSION_INTENSITY = 'fusion_intensity'  // 环合强度
 }
 
-// 异环副词条类型（卡带与驱动块通用）
+// 异环副词条类型（卡带与驱动块通用，同时也是毕业面板的属性池；顺序 = 通用配置优先）
 export enum ReversalSubStatType {
-  HP_PERCENT = 'hp_percent',             // 生命值百分比
-  ATK_PERCENT = 'atk_percent',           // 攻击力百分比
-  DEF_PERCENT = 'def_percent',           // 防御力百分比
-  HP_FLAT = 'hp_flat',                   // 生命值
-  ATK_FLAT = 'atk_flat',                 // 攻击力
-  DEF_FLAT = 'def_flat',                 // 防御力
   CRIT_RATE = 'crit_rate',               // 暴击率
   CRIT_DMG = 'crit_dmg',                 // 暴击伤害
-  ALL_DMG = 'all_dmg',                   // 全伤害加成
-  FALL_INTENSITY = 'fall_intensity',     // 倾陷强度
-  FUSION_INTENSITY = 'fusion_intensity'  // 环合强度
+  ALL_DMG = 'all_dmg',                   // 全伤害加成（通用伤害增强）
+  ATK_PERCENT = 'atk_percent',           // 攻击力百分比（大攻击）
+  ATK_FLAT = 'atk_flat',                 // 攻击力（小攻击）
+  FUSION_INTENSITY = 'fusion_intensity', // 环合强度
+  HP_FLAT = 'hp_flat',                   // 生命值
+  DEF_FLAT = 'def_flat',                 // 防御力
+  HP_PERCENT = 'hp_percent',             // 生命值百分比
+  DEF_PERCENT = 'def_percent',           // 防御力百分比
+  FALL_INTENSITY = 'fall_intensity'      // 倾陷强度
 }
 
 // ==================== 词条显示名称映射 ====================
@@ -127,17 +127,17 @@ export const ReversalMainStatNames: Record<ReversalMainStatType, string> = {
 };
 
 export const ReversalSubStatNames: Record<ReversalSubStatType, string> = {
-  [ReversalSubStatType.HP_PERCENT]: '生命值%',
-  [ReversalSubStatType.ATK_PERCENT]: '攻击力%',
-  [ReversalSubStatType.DEF_PERCENT]: '防御力%',
-  [ReversalSubStatType.HP_FLAT]: '生命值',
-  [ReversalSubStatType.ATK_FLAT]: '攻击力',
-  [ReversalSubStatType.DEF_FLAT]: '防御力',
   [ReversalSubStatType.CRIT_RATE]: '暴击率',
   [ReversalSubStatType.CRIT_DMG]: '暴击伤害',
-  [ReversalSubStatType.ALL_DMG]: '全伤害加成',
-  [ReversalSubStatType.FALL_INTENSITY]: '倾陷强度',
-  [ReversalSubStatType.FUSION_INTENSITY]: '环合强度'
+  [ReversalSubStatType.ALL_DMG]: '通用伤害增强',
+  [ReversalSubStatType.ATK_PERCENT]: '大攻击',
+  [ReversalSubStatType.ATK_FLAT]: '小攻击',
+  [ReversalSubStatType.FUSION_INTENSITY]: '环合强度',
+  [ReversalSubStatType.HP_FLAT]: '生命值',
+  [ReversalSubStatType.DEF_FLAT]: '防御力',
+  [ReversalSubStatType.HP_PERCENT]: '生命值%',
+  [ReversalSubStatType.DEF_PERCENT]: '防御力%',
+  [ReversalSubStatType.FALL_INTENSITY]: '倾陷强度'
 };
 
 // ==================== 优先级组结构 ====================
@@ -156,6 +156,7 @@ export interface EquipmentSet {
   name: string;
   gameType: GameType;
   category?: string;  // 套装分类（如异环的"元素专属"/"通用"）
+  element?: string;   // 属性（异环元素专属卡带：暗/光/咒/灵/魂/相）
 }
 
 // ==================== 绝区零技能类型 ====================
@@ -166,7 +167,7 @@ export enum ZZZSkillType {
   DODGE = 'dodge',        // 闪避
   SUPPORT = 'support',    // 支援技
   SPECIAL = 'special',    // 特殊技
-  CHAIN = 'chain'         // 连携技
+  CHAIN = 'chain'         // 终结技
 }
 
 export const ZZZSkillNames: Record<ZZZSkillType, string> = {
@@ -174,42 +175,38 @@ export const ZZZSkillNames: Record<ZZZSkillType, string> = {
   [ZZZSkillType.DODGE]: '闪避',
   [ZZZSkillType.SUPPORT]: '支援技',
   [ZZZSkillType.SPECIAL]: '特殊技',
-  [ZZZSkillType.CHAIN]: '连携技'
+  [ZZZSkillType.CHAIN]: '终结技'
 };
 
 // ==================== 绝区零毕业面板属性 ====================
 
 // 毕业面板可选属性（卡片翻转背面展示，数值为自由文本，如 3200 / 24.5%）
 export enum ZZZPanelStatType {
-  HP = 'hp',                            // 生命值
-  ATK = 'atk',                          // 攻击力
-  DEF = 'def',                          // 防御力
-  IMPACT = 'impact',                    // 冲击力
   CRIT_RATE = 'critRate',               // 暴击率
   CRIT_DMG = 'critDmg',                 // 暴击伤害
+  ATK = 'atk',                          // 攻击力
+  IMPACT = 'impact',                    // 冲击力
   PEN_RATIO = 'penRatio',               // 穿透率
   PEN_VALUE = 'penValue',               // 穿透值
   ANOMALY_CONTROL = 'anomalyControl',   // 异常掌控
   ANOMALY_MASTERY = 'anomalyMastery',   // 异常精通
   ENERGY_REGEN = 'energyRegen',         // 能量自动回复
-  ENERGY_GAIN = 'energyGain',           // 能量获得效率
-  PIERCE = 'pierce'                     // 贯穿力
+  HP = 'hp',                            // 生命值
+  DEF = 'def'                           // 防御力
 }
 
 export const ZZZPanelStatNames: Record<ZZZPanelStatType, string> = {
-  [ZZZPanelStatType.HP]: '生命值',
-  [ZZZPanelStatType.ATK]: '攻击力',
-  [ZZZPanelStatType.DEF]: '防御力',
-  [ZZZPanelStatType.IMPACT]: '冲击力',
   [ZZZPanelStatType.CRIT_RATE]: '暴击率',
   [ZZZPanelStatType.CRIT_DMG]: '暴击伤害',
+  [ZZZPanelStatType.ATK]: '攻击力',
+  [ZZZPanelStatType.IMPACT]: '冲击力',
   [ZZZPanelStatType.PEN_RATIO]: '穿透率',
   [ZZZPanelStatType.PEN_VALUE]: '穿透值',
   [ZZZPanelStatType.ANOMALY_CONTROL]: '异常掌控',
   [ZZZPanelStatType.ANOMALY_MASTERY]: '异常精通',
   [ZZZPanelStatType.ENERGY_REGEN]: '能量自动回复',
-  [ZZZPanelStatType.ENERGY_GAIN]: '能量获得效率',
-  [ZZZPanelStatType.PIERCE]: '贯穿力'
+  [ZZZPanelStatType.HP]: '生命值',
+  [ZZZPanelStatType.DEF]: '防御力'
 };
 
 // ==================== 绝区零配置结构 ====================
@@ -244,23 +241,48 @@ export const ReversalSkillNames: Record<ReversalSkillType, string> = {
 
 // ==================== 异环毕业面板属性 ====================
 
-// 异环毕业面板可选属性（卡片翻转背面展示，数值为自由文本，如 22220 / 73.00%）
-export enum ReversalPanelStatType {
-  HP = 'hp',              // 生命值
-  ATK = 'atk',            // 攻击力
-  DEF = 'def',            // 防御力
-  CRIT_RATE = 'critRate', // 暴击率
-  CRIT_DMG = 'critDmg',   // 暴击伤害
-  ALL_DMG = 'allDmg'      // 通用伤害增强
-}
+// 异环毕业面板属性池 = 空幕副词条全量（复用 ReversalSubStatType，名称/顺序自动跟随副词条定义）
+// 数值为自由文本，如 22220 / 73.00%
 
-export const ReversalPanelStatNames: Record<ReversalPanelStatType, string> = {
-  [ReversalPanelStatType.HP]: '生命值',
-  [ReversalPanelStatType.ATK]: '攻击力',
-  [ReversalPanelStatType.DEF]: '防御力',
-  [ReversalPanelStatType.CRIT_RATE]: '暴击率',
-  [ReversalPanelStatType.CRIT_DMG]: '暴击伤害',
-  [ReversalPanelStatType.ALL_DMG]: '通用伤害增强'
+// 旧版毕业面板键名（hp/atk/def/critRate/critDmg/allDmg）→ 副词条键名
+const LEGACY_REVERSAL_PANEL_KEYS: Record<string, ReversalSubStatType> = {
+  hp: ReversalSubStatType.HP_FLAT,
+  atk: ReversalSubStatType.ATK_FLAT,
+  def: ReversalSubStatType.DEF_FLAT,
+  critRate: ReversalSubStatType.CRIT_RATE,
+  critDmg: ReversalSubStatType.CRIT_DMG,
+  allDmg: ReversalSubStatType.ALL_DMG
+};
+
+// 旧数据迁移：把旧键名映射为副词条键名，丢弃无法识别的键
+// 返回 changed 标识本次是否发生迁移（用于决定是否回写持久化）
+export const normalizeReversalPanelStats = (
+  raw?: Partial<Record<string, string>> | null
+): { stats: Partial<Record<ReversalSubStatType, string>>; changed: boolean } => {
+  const stats: Partial<Record<ReversalSubStatType, string>> = {};
+  let changed = false;
+  if (raw) {
+    const validKeys = Object.values(ReversalSubStatType) as string[];
+    Object.keys(raw).forEach((key) => {
+      const value = raw[key];
+      if (typeof value !== 'string') {
+        changed = true;
+        return;
+      }
+      const legacy = LEGACY_REVERSAL_PANEL_KEYS[key];
+      if (legacy) {
+        stats[legacy] = value;
+        changed = true;
+        return;
+      }
+      if (validKeys.includes(key)) {
+        stats[key as ReversalSubStatType] = value;
+      } else {
+        changed = true; // 无法识别的键丢弃
+      }
+    });
+  }
+  return { stats, changed };
 };
 
 // ==================== 异环配置结构 ====================
@@ -271,7 +293,7 @@ export interface ReversalBuildConfig {
   mainStats: PriorityGroup<ReversalMainStatType>[];     // 空幕主词条优先级组
   subStats: PriorityGroup<ReversalSubStatType>[];       // 空幕副词条优先级组
   skillTargets?: Partial<Record<ReversalSkillType, number>>; // 技能养成等级目标（可选，1-10级）
-  panelStats?: Partial<Record<ReversalPanelStatType, string>>; // 毕业面板数值（可选，卡片背面展示）
+  panelStats?: Partial<Record<ReversalSubStatType, string>>; // 毕业面板数值（可选，属性池=副词条全量）
 }
 
 // ==================== 统一角色配置接口 ====================

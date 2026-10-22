@@ -64,8 +64,18 @@ export const ZZZ_CHARACTERS: string[] = [
   '朱鸢'
 ];
 
-// 异环角色列表（与 assets-cdn/reversal/characters 立绘库保持一致）
+// 异环角色列表（与 assets-cdn/reversal/characters 立绘库保持一致；新加角色插到最上面）
 export const REVERSAL_CHARACTERS: string[] = [
+  '哈尼娅',
+  '埃德嘉',
+  '海月',
+  '翳',
+  '阿德勒',
+  '卡厄斯',
+  '小吱',
+  '法帝娅',
+  '黑羽',
+  '明音凛',
   '零(女)',
   '娜娜莉',
   '薄荷',

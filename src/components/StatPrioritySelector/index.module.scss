@@ -1,0 +1,106 @@
+@use '@/styles/variables.scss' as *;
+
+.selector {
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.sectionTitleText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.sectionTitleHint {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+// 词条池（流式布局）
+.statPool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background-color: $color-bg-input;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+}
+
+.statChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56rpx;
+  padding: 0 $spacing-md;
+  background-color: $color-bg-hover;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  white-space: nowrap;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+}
+
+.statChipAdded {
+  background-color: var(--theme-primary-faint, rgba(74, 158, 255, 0.16));
+  border-color: $color-primary;
+  color: $color-primary;
+  opacity: 0.9;
+}
+
+.chipCheck {
+  margin-left: $spacing-xs;
+  font-size: $font-size-xs;
+}
+
+.emptyHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120rpx;
+  padding: $spacing-md;
+  background-color: $color-bg-input;
+  border: 1rpx dashed $color-border;
+  border-radius: $radius-md;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+  text-align: center;
+}
+
+// 删除按钮（渲染在 DragSortList 行内操作区）
+.removeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: $radius-xs;
+  background-color: rgba(245, 63, 63, 0.12);
+  color: $color-error;
+  font-size: $font-size-md;
+  transition: all $transition-fast;
+
+  &:active {
+    background-color: rgba(245, 63, 63, 0.22);
+  }
+}
