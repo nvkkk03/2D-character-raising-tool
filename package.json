@@ -29,7 +29,8 @@
     "dev:jd": "npm run build:jd -- --watch",
     "dev:quickapp": "npm run build:quickapp -- --watch",
     "sync:reversal": "node scripts/sync-reversal-characters.js",
-    "sync:reversal:apply": "node scripts/sync-reversal-characters.js --apply"
+    "sync:reversal:apply": "node scripts/sync-reversal-characters.js --apply",
+    "publish:assets": "node scripts/publish-assets.js"
   },
   "browserslist": [
     "last 3 versions",
