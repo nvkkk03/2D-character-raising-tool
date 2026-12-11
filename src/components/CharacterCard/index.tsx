@@ -109,7 +109,7 @@ const CharacterCard: React.FC<CharacterCardProps> = ({
 
   // 信息遮罩：固定轻度渐变保证头图文字基础可读性；浓度调节由正文信息面板承担
   const maskGradient = showBgImage
-    ? 'linear-gradient(to bottom, rgba(18, 20, 23, 0.18) 0%, rgba(18, 20, 23, 0.45) 100%)'
+    ? 'linear-gradient(to bottom, rgba(18, 20, 23, 0.18) 0%, rgba(18, 20, 23, 0.55) 100%)'
     : 'linear-gradient(to bottom, rgba(30, 33, 38, 0.96) 0%, rgba(23, 25, 29, 0.98) 100%)';
 
   // 正文信息面板：透明度设置控制其浓度（0 全透明露出立绘，1 实色）
@@ -333,12 +333,14 @@ const CharacterCard: React.FC<CharacterCardProps> = ({
               ))}
             </View>
 
-            {/* 时间信息 */}
+            {/* 时间信息 + 翻面提示（单行紧凑布局） */}
             <View className={styles.footer}>
-              <Text className={styles.time}>创建于 {formatDateTime(character.createdAt)}</Text>
-              {character.updatedAt !== character.createdAt && (
-                <Text className={styles.time}>更新于 {formatDateTime(character.updatedAt)}</Text>
-              )}
+              <View className={styles.timeGroup}>
+                <Text className={styles.time}>创建于 {formatDateTime(character.createdAt)}</Text>
+                {character.updatedAt !== character.createdAt && (
+                  <Text className={styles.time}>更新于 {formatDateTime(character.updatedAt)}</Text>
+                )}
+              </View>
               <Text className={styles.flipHint}>点击卡片翻面 ↻</Text>
             </View>
               </>

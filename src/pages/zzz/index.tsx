@@ -54,8 +54,10 @@ const ZZZPage: React.FC = () => {
     <View className={`${styles.page} ${themeClass}`}>
       {/* 全屏天气氛围层（跟随设置：雨/雪） */}
       <WeatherOverlay />
+      {/* 主题色顶部氛围光晕 */}
+      <View className={styles.glow} />
       <View className={styles.header}>
-        <View>
+        <View className={styles.titleBlock}>
           <Text className={styles.title}>绝区零</Text>
           <Text className={styles.subtitle}>共 {zzzCharacters.length} 个养成方案</Text>
         </View>
