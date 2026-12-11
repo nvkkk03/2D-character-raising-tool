@@ -137,6 +137,26 @@ node scripts/generate-tabbar-png.js
 4. 在 `assets-cdn/` 仓库内 `git add -A && git commit && git push`（若被 `127.0.0.1:7890` 代理残留拦截：`git -c http.proxy= -c https.proxy= push`）
 5. **全量重建小程序**（同上第 5 步）
 
+## 一键发布立绘到 CDN（推荐）
+
+`assets-cdn/` 即唯一图源，新立绘按规则放入后一条命令完成「manifest 更新 → 角色名单插入 → 映射表重生成 → git push → jsDelivr 探测」：
+
+```bash
+npm run publish:assets          # 完整发布（含 git push）
+node scripts/publish-assets.js --skip-push   # 只本地同步，不执行 git 操作
+node scripts/publish-assets.js --dry-run     # 只检测变更，不改任何文件
+```
+
+放置规则（文件名 = 角色名）：
+
+| 游戏 | 目录 | 命名 |
+| --- | --- | --- |
+| ZZZ 原皮 | `assets-cdn/zzz/characters/` | `{角色名}.png` |
+| ZZZ 皮肤 | `assets-cdn/zzz/skins/` | `{角色名}-皮肤{n}.png` 或 `{角色名}-变体-xxx.png` |
+| 异环 | `assets-cdn/reversal/characters/` | `{角色名}.png` / `.jpg` / `.webp` |
+
+发布完成后：全量重建小程序（见上方警告）→ 开发者工具「编译」→ 应用内创建同名角色即可获取立绘。push 被 `127.0.0.1:7890` 代理残留拦截时脚本会自动降级为 `git -c http.proxy= -c https.proxy= push` 重试。
+
 ## 数据说明
 
 - 养成方案与设置仅存于本机 Storage（key：`gacha-tool-config`），卸载小程序即清空
